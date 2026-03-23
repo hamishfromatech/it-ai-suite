@@ -19,29 +19,88 @@ A comprehensive collection of AI-powered tools for IT companies and MSPs. All to
 
 ## 🚀 Quick Start
 
-### Prerequisites
+### Step 1: Install Prerequisites
 
-1. **Install Ollama**: https://ollama.com
-2. **Pull the model**:
-   ```bash
-   ollama pull gemma3
-   ollama pull nomic-embed-text  # For KB RAG chatbot
-   ```
+#### 1. Install Git
+```bash
+# Windows: Download from https://git-scm.com/download/win
+# macOS (with Homebrew):
+brew install git
 
-3. **Install UV** (Python package manager):
-   ```bash
-   # Windows (PowerShell)
-   powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
-   
-   # macOS/Linux
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   ```
+# Linux (Ubuntu/Debian):
+sudo apt install git
+```
 
-### Run Any App
+#### 2. Install Python 3.10+
+```bash
+# Windows: Download from https://www.python.org/downloads/
+# macOS (with Homebrew):
+brew install python@3.11
+
+# Linux (Ubuntu/Debian):
+sudo apt install python3.11
+```
+
+#### 3. Install UV (Python Package Manager)
+```bash
+# Windows (PowerShell):
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# macOS/Linux:
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+#### 4. Install Ollama (for AI features)
+```bash
+# Download from https://ollama.com
+# Then pull the required models:
+ollama pull gemma3
+ollama pull nomic-embed-text  # For RAG chatbot
+```
+
+### Step 2: Clone the Repository
 
 ```bash
-cd <app-directory>
-uv run <script>.py --help
+# Clone the repository
+git clone https://github.com/hamishfromatech/it-ai-suite.git
+
+# Navigate to the directory
+cd it-ai-suite
+
+# (Optional) Create a virtual environment
+uv venv
+```
+
+### Step 3: Run Your First App
+
+```bash
+# Navigate to any app directory
+cd 01-log-analyzer
+
+# Run the app (UV will automatically install dependencies)
+uv run log_analyzer.py --help
+
+# Try analyzing a log file
+uv run log_analyzer.py --log-file /var/log/syslog --output anomalies.csv
+```
+
+### Step 4: Try the AI-Powered Apps
+
+```bash
+# Ticket Triage (uses gemma3 LLM)
+cd ../02-ticket-triage-chatbot
+uv run ticket_triage.py --ticket "User cannot connect to VPN"
+
+# Knowledge Base Chatbot (uses gemma3 + nomic-embed-text)
+cd ../03-kb-rag-chatbot
+mkdir docs
+# Add your documents to docs/
+uv run kb_chatbot.py --index --docs-dir ./docs
+uv run kb_chatbot.py --query "How do I reset the VPN?"
+
+# Compliance Audit
+cd ../10-compliance-audit-agent
+uv run compliance_audit.py --framework hipaa --client "Test Hospital"
 ```
 
 ## 📖 App Details
@@ -415,7 +474,159 @@ it-companies/
 
 ## 🤖 Using with AI Agents (Claude Code, OpenAI Codex, etc.)
 
-These apps are designed to be easily invoked by AI agents. Here's how to integrate them:
+These apps are designed to work seamlessly with AI coding assistants. Here's how to use them:
+
+### What Are AI Agents?
+
+AI agents like **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, and **Cursor** can understand natural language and execute commands. They can:
+- Run these apps for you automatically
+- Analyze results and provide insights
+- Chain multiple apps together
+- Create reports and documentation
+
+### Quick Start with AI Agents
+
+Just tell your AI agent what you want to do in plain English:
+
+```
+You: "Analyze the logs in /var/log/syslog for anomalies"
+
+AI Agent will:
+1. Navigate to 01-log-analyzer
+2. Run: uv run log_analyzer.py --log-file /var/log/syslog
+3. Show you the results
+```
+
+### Example Prompts for AI Agents
+
+#### For Log Analysis
+```
+"Analyze the log file at /var/log/syslog and tell me if there are any anomalies"
+"Check the Apache logs for any security issues"
+"Find all ERROR messages in app.log and summarize them"
+```
+
+#### For Ticket Triage
+```
+"Classify this IT ticket: 'User cannot connect to VPN, getting error 691'"
+"Help me prioritize these 5 support tickets"
+"What category should this ticket be: [paste ticket text]"
+```
+
+#### For Knowledge Base Queries
+```
+"Index all PDFs in the docs folder and answer questions about VPN setup"
+"Search the knowledge base for password reset procedures"
+"What does our documentation say about firewall configuration?"
+```
+
+#### For Health Checks
+```
+"Run a health check on all clients and summarize the results"
+"Check the system metrics and tell me if anything is wrong"
+"Generate a health report for client Acme Corp"
+```
+
+#### For Compliance Audits
+```
+"Run a HIPAA compliance audit for our hospital client"
+"Check if we're PCI-DSS compliant and list any issues"
+"Generate a SOC 2 compliance report"
+```
+
+#### For Alert Correlation
+```
+"Correlate these 50 alerts and find the root cause"
+"Reduce these alerts to incidents and prioritize them"
+"What's causing all these timeout errors?"
+```
+
+### Step-by-Step: Using Claude Code
+
+1. **Open Claude Code** in your terminal or IDE
+2. **Navigate to the project**:
+   ```
+   cd /path/to/it-ai-suite
+   ```
+3. **Ask Claude to run an app**:
+   ```
+   "Please run the log analyzer on /var/log/syslog and explain the results"
+   ```
+4. **Claude will**:
+   - Navigate to the correct directory
+   - Run the command
+   - Parse the output
+   - Explain what it means
+
+### Step-by-Step: Using with Cursor
+
+1. **Open Cursor** and load the project folder
+2. **Open the AI chat** (Cmd+L or Ctrl+L)
+3. **Type a natural language request**:
+   ```
+   "Run a compliance audit for HIPAA on client 'General Hospital' 
+    and create a summary of the findings"
+   ```
+4. **Cursor will**:
+   - Find the compliance audit app
+   - Run the audit
+   - Parse the JSON output
+   - Create a summary
+
+### Step-by-Step: Using with GitHub Copilot
+
+1. **Open VS Code** with Copilot installed
+2. **Open the Copilot Chat** panel
+3. **Type your request**:
+   ```
+   @workspace Check the health of all systems and report any issues
+   ```
+4. **Copilot will**:
+   - Understand the workspace structure
+   - Find the health agent
+   - Execute and report
+
+### Creating Custom Workflows
+
+You can ask AI agents to chain multiple apps together:
+
+```
+"Run a complete health check:
+1. Analyze logs for anomalies
+2. Check system metrics
+3. Correlate any alerts
+4. Generate a summary report"
+```
+
+The AI agent will:
+1. Run `01-log-analyzer` on your logs
+2. Run `05-aiops-dashboard` for metrics
+3. Run `09-alert-correlation-engine` on alerts
+4. Combine results into a report
+
+### Tips for Best Results
+
+1. **Be specific about file paths**:
+   ```
+   Good: "Analyze /var/log/nginx/error.log"
+   Bad: "Analyze the error log"
+   ```
+
+2. **Specify output format**:
+   ```
+   "Run the compliance audit and output as JSON"
+   "Generate a markdown report"
+   ```
+
+3. **Ask for explanations**:
+   ```
+   "Run the health check and explain what each score means"
+   ```
+
+4. **Request follow-up actions**:
+   ```
+   "After analyzing the logs, suggest remediation steps"
+   ```
 
 ### Method 1: Natural Language Prompts
 
