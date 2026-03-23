@@ -1,0 +1,174 @@
+# Compliance Audit Agent Configuration
+
+# Compliance frameworks
+frameworks:
+  hipaa:
+    name: "HIPAA"
+    description: "Health Insurance Portability and Accountability Act"
+    version: "2013"
+    enabled: true
+    controls_file: "./controls/hipaa.yaml"
+  
+  pci_dss:
+    name: "PCI-DSS"
+    description: "Payment Card Industry Data Security Standard"
+    version: "4.0"
+    enabled: true
+    controls_file: "./controls/pci_dss.yaml"
+  
+  soc2:
+    name: "SOC 2"
+    description: "Service Organization Control 2"
+    version: "Type II"
+    enabled: true
+    controls_file: "./controls/soc2.yaml"
+  
+  gdpr:
+    name: "GDPR"
+    description: "General Data Protection Regulation"
+    version: "2018"
+    enabled: true
+    controls_file: "./controls/gdpr.yaml"
+  
+  iso_27001:
+    name: "ISO 27001"
+    description: "Information Security Management"
+    version: "2013"
+    enabled: false
+    controls_file: "./controls/iso27001.yaml"
+
+# Audit settings
+audit:
+  # Output directory for reports
+  output_dir: "./audit_reports"
+  
+  # Report formats
+  formats:
+    - "markdown"
+    - "json"
+    - "html"
+  
+  # Include evidence
+  include_evidence: true
+  
+  # Auto-remediation suggestions
+  suggest_remediation: true
+
+# Check categories
+categories:
+  access_control:
+    name: "Access Control"
+    weight: 1.0
+    checks:
+      - "password_policy"
+      - "mfa_enabled"
+      - "least_privilege"
+      - "session_timeout"
+      - "account_lockout"
+  
+  encryption:
+    name: "Encryption"
+    weight: 1.0
+    checks:
+      - "data_at_rest"
+      - "data_in_transit"
+      - "key_management"
+      - "encryption_algorithm"
+  
+  logging:
+    name: "Logging & Monitoring"
+    weight: 0.9
+    checks:
+      - "audit_logs"
+      - "log_retention"
+      - "log_protection"
+      - "alerting"
+  
+  network_security:
+    name: "Network Security"
+    weight: 1.0
+    checks:
+      - "firewall"
+      - "intrusion_detection"
+      - "network_segmentation"
+      - "vpn_required"
+  
+  data_protection:
+    name: "Data Protection"
+    weight: 1.0
+    checks:
+      - "backup_policy"
+      - "data_classification"
+      - "retention_policy"
+      - "disposal_procedure"
+  
+  incident_response:
+    name: "Incident Response"
+    weight: 0.8
+    checks:
+      - "incident_plan"
+      - "response_team"
+      - "communication_plan"
+      - "post_incident_review"
+
+# Scoring
+scoring:
+  # Pass/fail thresholds
+  pass_threshold: 80
+  warning_threshold: 60
+  
+  # Weight by severity
+  severity_weights:
+    critical: 10
+    high: 7
+    medium: 4
+    low: 1
+  
+  # Category weights
+  category_weights:
+    access_control: 1.0
+    encryption: 1.0
+    logging: 0.9
+    network_security: 1.0
+    data_protection: 1.0
+    incident_response: 0.8
+
+# AI Configuration
+ai:
+  model: "gemma3"
+  temperature: 0.2
+  enabled: true
+  
+  # AI features
+  features:
+    remediation_suggestions: true
+    risk_analysis: true
+    executive_summary: true
+
+# Notifications
+notifications:
+  email:
+    enabled: false
+    recipients: []
+  
+  slack:
+    enabled: false
+    webhook_url: ""
+  
+  teams:
+    enabled: false
+    webhook_url: ""
+
+# Scheduling
+schedule:
+  # Run audits automatically
+  enabled: false
+  
+  # Cron schedule
+  cron: "0 2 * * 1"  # Monday 2 AM
+  
+  # Frameworks to audit
+  frameworks:
+    - "hipaa"
+    - "pci_dss"
+    - "soc2"

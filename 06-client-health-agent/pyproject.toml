@@ -1,0 +1,24 @@
+[project]
+name = "client-health-agent"
+version = "0.1.0"
+description = "AI agent that orchestrates all MSP tools and generates consolidated client health reports"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ollama>=0.1.0",
+    "pyyaml>=6.0",
+    "jinja2>=3.0",
+    "schedule>=1.2",
+    "rich>=13.0",
+]
+
+[project.scripts]
+health-agent = "client_health_agent:main"
+health = "client_health_agent:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]

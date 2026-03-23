@@ -1,0 +1,228 @@
+# Alert Correlation Engine Configuration
+
+# Alert sources
+sources:
+  # File-based alerts
+  files:
+    enabled: true
+    paths:
+      - "./alerts/*.json"
+      - "./alerts/*.log"
+  
+  # Syslog
+  syslog:
+    enabled: false
+    host: "0.0.0.0"
+    port: 514
+  
+  # SNMP Traps
+  snmp:
+    enabled: false
+    community: "public"
+    port: 162
+  
+  # Webhook
+  webhook:
+    enabled: false
+    host: "0.0.0.0"
+    port: 8080
+
+# Correlation rules
+correlation:
+  # Time window for correlation (seconds)
+  time_window: 300
+  
+  # Maximum alerts to correlate
+  max_alerts_per_incident: 50
+  
+  # Similarity threshold (0.0-1.0)
+  similarity_threshold: 0.7
+  
+  # Correlation strategies
+  strategies:
+    # Same source, same time
+    same_source:
+      enabled: true
+      weight: 0.3
+    
+    # Same affected system
+    same_system:
+      enabled: true
+      weight: 0.4
+    
+    # Similar message content
+    similar_content:
+      enabled: true
+      weight: 0.3
+    
+    # Causal relationship
+    causal:
+      enabled: true
+      weight: 0.5
+
+# Deduplication
+deduplication:
+  enabled: true
+  
+  # Time window for duplicate detection (seconds)
+  window: 300
+  
+  # Fields to compare for duplicates
+  fields:
+    - "source"
+    - "system"
+    - "alert_type"
+  
+  # Fuzzy matching threshold
+  fuzzy_threshold: 0.9
+
+# Business impact scoring
+impact:
+  # Business hours (for impact calculation)
+  business_hours:
+    start: "09:00"
+    end: "18:00"
+    timezone: "local"
+  
+  # System criticality weights
+  system_weights:
+    production: 10
+    staging: 5
+    development: 1
+    internal: 3
+  
+  # Alert type weights
+  alert_weights:
+    outage: 10
+    degradation: 7
+    security: 9
+    warning: 3
+    info: 1
+  
+  # Client priority weights
+  client_weights:
+    enterprise: 10
+    business: 7
+    standard: 5
+    basic: 2
+
+# Prioritization
+prioritization:
+  # Priority levels
+  levels:
+    critical:
+      min_score: 80
+      response_time: 15  # minutes
+      escalation: true
+    
+    high:
+      min_score: 60
+      response_time: 60
+      escalation: true
+    
+    medium:
+      min_score: 40
+      response_time: 240
+      escalation: false
+    
+    low:
+      min_score: 20
+      response_time: 1440  # 24 hours
+      escalation: false
+    
+    info:
+      min_score: 0
+      response_time: 10080  # 1 week
+      escalation: false
+
+# Root cause analysis
+root_cause:
+  enabled: true
+  
+  # Use AI for analysis
+  use_ai: true
+  
+  # Maximum root cause suggestions
+  max_suggestions: 3
+  
+  # Known patterns
+  patterns:
+    - name: "cascade_failure"
+      description: "Multiple systems failing after initial outage"
+      indicators:
+        - "multiple_alerts_same_time"
+        - "dependency_chain"
+    
+    - name: "network_issue"
+      description: "Network connectivity affecting multiple services"
+      indicators:
+        - "timeout_errors"
+        - "connection_refused"
+    
+    - name: "resource_exhaustion"
+      description: "System running out of resources"
+      indicators:
+        - "high_cpu"
+        - "high_memory"
+        - "disk_full"
+
+# Notification settings
+notifications:
+  # Suppress duplicate notifications
+  suppress_duplicates: true
+  
+  # Group notifications
+  group_window: 300  # seconds
+  
+  # Channels
+  channels:
+    email:
+      enabled: false
+      recipients: []
+    
+    slack:
+      enabled: false
+      webhook_url: ""
+      channel: "#alerts"
+    
+    teams:
+      enabled: false
+      webhook_url: ""
+    
+    pagerduty:
+      enabled: false
+      service_key: ""
+
+# AI Configuration
+ai:
+  model: "gemma3"
+  temperature: 0.2
+  enabled: true
+  
+  # AI features
+  features:
+    root_cause_analysis: true
+    impact_prediction: true
+    suggested_actions: true
+
+# Learning
+learning:
+  # Learn from technician feedback
+  enabled: true
+  
+  # Store correlation patterns
+  store_patterns: true
+  
+  # Pattern database
+  pattern_db: "./alert_patterns.json"
+
+# Reporting
+reporting:
+  # Generate daily summary
+  daily_summary: true
+  
+  # Generate weekly report
+  weekly_report: true
+  
+  # Output directory
+  output_dir: "./reports"

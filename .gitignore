@@ -1,0 +1,106 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# UV
+.uv/
+uv.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Logs
+*.log
+logs/
+
+# Data files
+*.csv
+*.json
+!config.json
+!package.json
+
+# Generated reports
+reports/
+audit_reports/
+client_docs/
+vector_store/
+
+# Baselines
+baseline*.json
+
+# Metrics
+metrics_*.json
+
+# Anomalies
+anomalies*.csv
+anomaly_report.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Build artifacts
+*.pyc
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# mypy
+.mypy_cache/
+
+# Documentation
+docs/_build/
+
+# Package files
+*.tar.gz
+*.zip

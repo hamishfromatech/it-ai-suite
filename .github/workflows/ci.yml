@@ -1,0 +1,165 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Install UV
+        uses: astral-sh/setup-uv@v4
+      
+      - name: Install dependencies
+        run: |
+          uv pip install --system ruff black mypy
+      
+      - name: Run Ruff
+        run: ruff check .
+      
+      - name: Run Black
+        run: black --check .
+      
+      - name: Run MyPy
+        run: mypy --ignore-missing-imports .
+        continue-on-error: true
+
+  test:
+    runs-on: ${{ matrix.os }}
+    needs: lint
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ['3.10', '3.11', '3.12']
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      
+      - name: Install UV
+        uses: astral-sh/setup-uv@v4
+      
+      - name: Install Ollama (Linux)
+        if: runner.os == 'Linux'
+        run: curl -fsSL https://ollama.com/install.sh | sh
+      
+      - name: Install Ollama (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ollama
+      
+      - name: Pull model
+        run: |
+          ollama pull gemma3 || echo "Ollama not available, skipping model pull"
+        continue-on-error: true
+      
+      - name: Test Log Analyzer
+        run: |
+          cd 01-log-analyzer
+          uv sync
+          uv run log_analyzer.py --help
+        continue-on-error: true
+      
+      - name: Test Ticket Triage
+        run: |
+          cd 02-ticket-triage-chatbot
+          uv sync
+          uv run ticket_triage.py --help
+        continue-on-error: true
+      
+      - name: Test KB Chatbot
+        run: |
+          cd 03-kb-rag-chatbot
+          uv sync
+          uv run kb_chatbot.py --help
+        continue-on-error: true
+      
+      - name: Test Network Monitor
+        run: |
+          cd 04-network-anomaly-monitor
+          uv sync
+          uv run network_monitor.py --help
+        continue-on-error: true
+      
+      - name: Test AIOps Dashboard
+        run: |
+          cd 05-aiops-dashboard
+          uv sync
+          uv run aiops_dashboard.py --help
+        continue-on-error: true
+      
+      - name: Test Client Health Agent
+        run: |
+          cd 06-client-health-agent
+          uv sync
+          uv run client_health_agent.py --help
+        continue-on-error: true
+      
+      - name: Test Proactive Remediation
+        run: |
+          cd 07-proactive-remediation-agent
+          uv sync
+          uv run proactive_remediation.py --help
+        continue-on-error: true
+      
+      - name: Test Onboarding Scanner
+        run: |
+          cd 08-client-onboarding-scanner
+          uv sync
+          uv run onboarding_scanner.py --help
+        continue-on-error: true
+      
+      - name: Test Alert Correlation
+        run: |
+          cd 09-alert-correlation-engine
+          uv sync
+          uv run alert_correlation.py --help
+        continue-on-error: true
+      
+      - name: Test Compliance Audit
+        run: |
+          cd 10-compliance-audit-agent
+          uv sync
+          uv run compliance_audit.py --help
+        continue-on-error: true
+
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Install UV
+        uses: astral-sh/setup-uv@v4
+      
+      - name: Build packages
+        run: |
+          for dir in 0*/; do
+            cd "$dir"
+            uv build
+            cd ..
+          done
+      
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: "**/dist/*"

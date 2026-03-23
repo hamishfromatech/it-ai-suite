@@ -1,0 +1,199 @@
+# Proactive Remediation Agent Configuration
+
+# Detection settings
+detection:
+  # How often to check for issues (seconds)
+  check_interval: 300
+  
+  # Thresholds for triggering remediation
+  thresholds:
+    cpu_high: 90
+    memory_high: 90
+    disk_critical: 95
+    disk_warning: 85
+    
+  # Services to monitor
+  services:
+    - name: "nginx"
+      critical: true
+    - name: "apache2"
+      critical: true
+    - name: "mysql"
+      critical: true
+    - name: "postgresql"
+      critical: true
+    - name: "docker"
+      critical: false
+    - name: "sshd"
+      critical: true
+
+# Remediation actions
+remediation:
+  # Enable automatic remediation (set to false for dry-run mode)
+  auto_remediate: true
+  
+  # Require human approval for critical actions
+  human_in_the_loop: true
+  
+  # Maximum remediation attempts per issue
+  max_attempts: 3
+  
+  # Cooldown period between attempts (seconds)
+  cooldown: 60
+  
+  # Rollback enabled
+  rollback_enabled: true
+  
+  # Audit log location
+  audit_log: "./remediation_audit.log"
+
+# Issue definitions and remediation scripts
+issues:
+  high_cpu:
+    name: "High CPU Usage"
+    severity: "warning"
+    detection:
+      metric: "cpu_percent"
+      operator: ">"
+      threshold: 90
+      duration: 60  # seconds
+    remediation:
+      - name: "identify_process"
+        script: "ps aux --sort=-%cpu | head -10"
+        safe: true
+      - name: "kill_runaway"
+        script: "pkill -9 {{process_name}}"
+        safe: false
+        requires_approval: true
+    rollback:
+      script: "kill -CONT {{pid}}"
+      
+  high_memory:
+    name: "High Memory Usage"
+    severity: "warning"
+    detection:
+      metric: "memory_percent"
+      operator: ">"
+      threshold: 90
+    remediation:
+      - name: "clear_cache"
+        script: "sync && echo 3 > /proc/sys/vm/drop_caches"
+        safe: false
+        requires_approval: true
+      - name: "restart_service"
+        script: "systemctl restart {{service_name}}"
+        safe: false
+        requires_approval: true
+        
+  disk_full:
+    name: "Disk Space Critical"
+    severity: "critical"
+    detection:
+      metric: "disk_percent"
+      operator: ">"
+      threshold: 95
+    remediation:
+      - name: "clear_temp"
+        script: "rm -rf /tmp/*"
+        safe: true
+      - name: "clear_logs"
+        script: "find /var/log -type f -name '*.log' -mtime +30 -delete"
+        safe: true
+      - name: "clear_package_cache"
+        script: "apt-get clean || yum clean all"
+        safe: true
+      - name: "truncate_logs"
+        script: "truncate -s 0 /var/log/*.log"
+        safe: false
+        requires_approval: true
+        
+  service_down:
+    name: "Service Not Running"
+    severity: "critical"
+    detection:
+      type: "service_status"
+      expected: "running"
+    remediation:
+      - name: "start_service"
+        script: "systemctl start {{service_name}}"
+        safe: true
+      - name: "restart_service"
+        script: "systemctl restart {{service_name}}"
+        safe: true
+        
+  certificate_expiring:
+    name: "SSL Certificate Expiring Soon"
+    severity: "warning"
+    detection:
+      type: "certificate_check"
+      days_threshold: 30
+    remediation:
+      - name: "renew_letsencrypt"
+        script: "certbot renew"
+        safe: true
+      - name: "notify_admin"
+        script: "echo 'Certificate expiring' | mail -s 'Cert Alert' admin@company.com"
+        safe: true
+        
+  port_blocked:
+    name: "Port Blocked by Firewall"
+    severity: "warning"
+    detection:
+      type: "port_check"
+    remediation:
+      - name: "open_port"
+        script: "ufw allow {{port}} || iptables -A INPUT -p tcp --dport {{port}} -j ACCEPT"
+        safe: false
+        requires_approval: true
+
+# AI Configuration
+ai:
+  model: "gemma3"
+  temperature: 0.2
+  enabled: true
+  
+  # AI can suggest remediation for unknown issues
+  suggest_remediation: true
+  
+  # Context window for AI analysis
+  context_lines: 50
+
+# Notifications
+notifications:
+  email:
+    enabled: false
+    smtp_server: "smtp.example.com"
+    recipients:
+      - "admin@company.com"
+  
+  slack:
+    enabled: false
+    webhook_url: ""
+    channel: "#alerts"
+  
+  teams:
+    enabled: false
+    webhook_url: ""
+
+# Safety settings
+safety:
+  # Never remediate these issues automatically
+  blacklist:
+    - "rm -rf /"
+    - "dd if="
+    - "mkfs"
+    - "fdisk"
+    - "shutdown"
+    - "reboot"
+  
+  # Require approval for actions affecting these services
+  critical_services:
+    - "sshd"
+    - "systemd"
+    - "networking"
+  
+  # Maximum concurrent remediations
+  max_concurrent: 3
+  
+  # Timeout for remediation scripts (seconds)
+  script_timeout: 300

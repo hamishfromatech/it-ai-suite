@@ -1,0 +1,31 @@
+# CODEOWNERS - Define individuals or teams responsible for code review
+
+# Default owners for everything in the repo
+* @hamishfromatech
+
+# App-specific owners
+/01-log-analyzer/ @hamishfromatech
+/02-ticket-triage-chatbot/ @hamishfromatech
+/03-kb-rag-chatbot/ @hamishfromatech
+/04-network-anomaly-monitor/ @hamishfromatech
+/05-aiops-dashboard/ @hamishfromatech
+/06-client-health-agent/ @hamishfromatech
+/07-proactive-remediation-agent/ @hamishfromatech
+/08-client-onboarding-scanner/ @hamishfromatech
+/09-alert-correlation-engine/ @hamishfromatech
+/10-compliance-audit-agent/ @hamishfromatech
+
+# Documentation
+/README.md @hamishfromatech
+/CONTRIBUTING.md @hamishfromatech
+/CHANGELOG.md @hamishfromatech
+/SECURITY.md @hamishfromatech
+/.github/ @hamishfromatech
+
+# Configuration
+/pyproject.toml @hamishfromatech
+/config.yaml @hamishfromatech
+
+# Security-related files
+/SECURITY.md @hamishfromatech
+/.github/ISSUE_TEMPLATE/bug_report.md @hamishfromatech

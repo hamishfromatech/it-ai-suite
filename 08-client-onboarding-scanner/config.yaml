@@ -1,0 +1,125 @@
+# Client Onboarding Scanner Configuration
+
+# Scan settings
+scan:
+  # Network discovery
+  network:
+    enabled: true
+    timeout: 300
+    ports: "22,80,443,3389,5900,5985,8080,8443"
+    detect_os: true
+    detect_services: true
+  
+  # Active directory / LDAP
+  ad:
+    enabled: false
+    server: ""
+    domain: ""
+    username: ""
+    password: ""
+  
+  # Cloud services
+  cloud:
+    aws:
+      enabled: false
+      access_key: ""
+      secret_key: ""
+      regions:
+        - "us-east-1"
+    
+    azure:
+      enabled: false
+      subscription_id: ""
+      tenant_id: ""
+    
+    gcp:
+      enabled: false
+      project_id: ""
+
+# Documentation settings
+documentation:
+  output_dir: "./client_docs"
+  formats:
+    - "markdown"
+    - "json"
+    - "html"
+  
+  templates:
+    network_diagram: true
+    asset_inventory: true
+    security_assessment: true
+    quick_wins: true
+
+# Security assessment
+security:
+  check_default_credentials: true
+  check_open_ports: true
+  check_ssl_certificates: true
+  check_outdated_software: true
+  
+  # Risk scoring
+  risk_weights:
+    critical_vulnerability: 10
+    high_vulnerability: 7
+    medium_vulnerability: 4
+    low_vulnerability: 1
+    open_port: 2
+    outdated_os: 5
+    weak_ssl: 3
+
+# AI Configuration
+ai:
+  model: "gemma3"
+  temperature: 0.3
+  enabled: true
+  
+  # Generate recommendations
+  generate_recommendations: true
+  generate_quick_wins: true
+
+# Quick wins detection
+quick_wins:
+  # Issues that are easy to fix and provide immediate value
+  categories:
+    - name: "Security"
+      priority: 1
+      checks:
+        - "default_passwords"
+        - "open_admin_ports"
+        - "missing_patches"
+    
+    - name: "Performance"
+      priority: 2
+      checks:
+        - "disk_space"
+        - "memory_usage"
+        - "cpu_bottlenecks"
+    
+    - name: "Backup"
+      priority: 3
+      checks:
+        - "backup_status"
+        - "backup_age"
+        - "restore_tested"
+
+# Baseline settings
+baseline:
+  # Create initial monitoring baseline
+  create_baseline: true
+  
+  # Number of samples for baseline
+  sample_count: 3
+  
+  # Sample interval (seconds)
+  sample_interval: 300
+
+# Reporting
+reporting:
+  include_screenshots: false
+  include_raw_data: true
+  executive_summary: true
+  
+  # Notification on completion
+  notify:
+    email: ""
+    slack_webhook: ""

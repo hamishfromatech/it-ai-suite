@@ -1,0 +1,30 @@
+# AI Log Analyzer Configuration
+log_analyzer:
+  # Anomaly detection sensitivity
+  # Lower = fewer false positives, higher = more sensitive
+  contamination: 0.05  # Expected % of anomalies (0.01 - 0.5)
+  
+  # Feature extraction settings
+  features:
+    - msg_length
+    - severity_critical
+    - severity_error
+    - severity_warning
+    - severity_info
+    - security_score
+    - hour
+    - digit_ratio
+    - special_ratio
+    - word_count
+  
+  # Alerting thresholds
+  alerting:
+    min_anomaly_score: -0.5  # Only alert if score below this
+    max_daily_alerts: 50     # Cap to avoid alert fatigue
+  
+  # Supported log patterns
+  patterns:
+    syslog: "^(?P<timestamp>\\w{3}\\s+\\d{1,2}\\s+\\d{2}:\\d{2}:\\d{2})\\s+(?P<host>\\S+)\\s+(?P<service>\\S+):\\s+(?P<message>.*)$"
+    apache: "^(?P<ip>\\S+)\\s+-\\s+-\\s+\\[(?P<timestamp>[^\\]]+)\\]\\s+\\\"(?P<method>\\S+)\\s+(?P<path>\\S+)\\s+(?P<protocol>[^\"]+)\\\"\\s+(?P<status>\\d+)\\s+(?P<size>\\S+)"
+    json: "^(?P<json>\\{.*\\})$"
+    simple: "^(?P<timestamp>\\d{4}-\\d{2}-\\d{2}[T\\s]\\d{2}:\\d{2}:\\d{2})\\s+(?P<level>\\w+)\\s+(?P<message>.*)$"

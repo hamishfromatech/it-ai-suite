@@ -1,0 +1,97 @@
+# Client Health Agent Configuration
+
+# Clients to monitor
+clients:
+  - name: "Acme Corp"
+    id: "acme"
+    network: "192.168.1.0/24"
+    log_path: "/var/log/acme"
+    priority: "high"
+  
+  - name: "Globex Inc"
+    id: "globex"
+    network: "192.168.2.0/24"
+    log_path: "/var/log/globex"
+    priority: "medium"
+  
+  - name: "Example LLC"
+    id: "example"
+    network: "192.168.3.0/24"
+    log_path: "/var/log/example"
+    priority: "low"
+
+# Tool paths (relative to this workspace)
+tools:
+  log_analyzer: "../01-log-analyzer/log_analyzer.py"
+  ticket_triage: "../02-ticket-triage-chatbot/ticket_triage.py"
+  kb_chatbot: "../03-kb-rag-chatbot/kb_chatbot.py"
+  network_monitor: "../04-network-anomaly-monitor/network_monitor.py"
+  aiops_dashboard: "../05-aiops-dashboard/aiops_dashboard.py"
+
+# AI Configuration
+ai:
+  model: "gemma3"
+  temperature: 0.3
+  max_tokens: 2000
+
+# Scheduling
+schedule:
+  morning_check: "06:00"
+  evening_check: "18:00"
+  weekly_audit: "Monday 08:00"
+
+# Reporting
+reporting:
+  formats:
+    - "console"
+    - "json"
+    - "html"
+  output_dir: "./reports"
+  
+  # Alert thresholds
+  thresholds:
+    cpu_critical: 90
+    cpu_warning: 75
+    disk_critical: 95
+    disk_warning: 85
+    memory_critical: 90
+    memory_warning: 80
+
+# Notifications
+notifications:
+  email:
+    enabled: false
+    smtp_server: "smtp.example.com"
+    smtp_port: 587
+    from_address: "health-agent@msp.local"
+  
+  slack:
+    enabled: false
+    webhook_url: ""
+  
+  teams:
+    enabled: false
+    webhook_url: ""
+
+# Health scoring weights
+scoring:
+  log_anomalies:
+    weight: 0.2
+    critical_multiplier: 3.0
+    warning_multiplier: 1.5
+  
+  network_anomalies:
+    weight: 0.25
+    new_device_penalty: 10
+    missing_device_penalty: 15
+  
+  system_metrics:
+    weight: 0.35
+    cpu_weight: 0.4
+    memory_weight: 0.3
+    disk_weight: 0.3
+  
+  open_tickets:
+    weight: 0.2
+    critical_age_multiplier: 2.0
+    stale_ticket_days: 7

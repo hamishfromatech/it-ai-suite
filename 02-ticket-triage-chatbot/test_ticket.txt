@@ -1,0 +1,1 @@
+User cannot connect to VPN. Getting error 691 when trying to authenticate. This is affecting multiple users in the sales department. They need VPN access to work remotely.
