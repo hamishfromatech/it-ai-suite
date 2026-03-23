@@ -18,7 +18,7 @@ jobs:
           python-version: '3.11'
       
       - name: Install UV
-        uses: astral-sh/setup-uv@v4
+        uses: astral-sh/setup-uv@v7
       
       - name: Install dependencies
         run: |
@@ -51,7 +51,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       
       - name: Install UV
-        uses: astral-sh/setup-uv@v4
+        uses: astral-sh/setup-uv@v7
       
       - name: Install Ollama (Linux)
         if: runner.os == 'Linux'
@@ -148,7 +148,7 @@ jobs:
           python-version: '3.11'
       
       - name: Install UV
-        uses: astral-sh/setup-uv@v4
+        uses: astral-sh/setup-uv@v7
       
       - name: Build packages
         run: |
