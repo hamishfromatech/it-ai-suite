@@ -2,6 +2,33 @@
 
 A comprehensive collection of AI-powered tools for IT companies and MSPs. All tools run **100% locally** using Ollama with gemma3 - no data leaves your infrastructure.
 
+## 🤖 Claude Code Plugin
+
+This repository is a Claude Code project plugin. Claude Code automatically discovers the `skills/` directory and loads each app's `SKILL.md`, so you can invoke apps with natural language triggers.
+
+### Slash commands
+
+| Command | Purpose |
+|---------|---------|
+| `/it-suite` | List all 10 apps or show details for a specific app |
+| `/it-run` | Run an app with arguments via `uv run` |
+| `/it-config` | Inspect an app's `config.yaml` and validate prerequisites |
+
+### Natural-language triggers
+
+Because each app has a `SKILL.md` with trigger phrases, you can also ask Claude Code naturally:
+
+- "analyze logs in `app.log`" → Log Analyzer
+- "triage this ticket: user cannot connect to VPN" → Ticket Triage Chatbot
+- "query the knowledge base for VPN reset steps" → KB RAG Chatbot
+- "scan the network `192.168.1.0/24`" → Network Anomaly Monitor
+- "run the AIOps dashboard" → AIOps Dashboard
+- "check health for all clients" → Client Health Agent
+- "scan for issues and remediate" → Proactive Remediation Agent
+- "onboard new client Acme Corp on `10.0.0.0/24`" → Client Onboarding Scanner
+- "correlate these alerts" → Alert Correlation Engine
+- "run a HIPAA compliance audit for Test Hospital" → Compliance Audit Agent
+
 ## 📦 Apps Overview
 
 | # | App | Purpose | AI Feature |

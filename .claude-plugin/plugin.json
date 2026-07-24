@@ -1,0 +1,32 @@
+{
+  "name": "it-companies-ai-suite",
+  "version": "1.0.0",
+  "description": "AI-powered tools for IT companies and MSPs - local, privacy-first",
+  "author": {
+    "name": "The A-Tech Corporation PTY LTD",
+    "email": "contact@theatechcorporation.com",
+    "url": "https://theatechcorporation.com"
+  },
+  "homepage": "https://github.com/hamishfromatech/it-ai-suite",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hamishfromatech/it-ai-suite.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "msp",
+    "it",
+    "ai",
+    "ollama",
+    "monitoring",
+    "anomaly-detection",
+    "rag",
+    "compliance",
+    "local-llm"
+  ],
+  "commands": [
+    "./commands"
+  ]
+}
