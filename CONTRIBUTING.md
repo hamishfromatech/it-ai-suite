@@ -70,7 +70,7 @@ uv run log_analyzer.py --help
 it-companies/
 ├── pyproject.toml          # Workspace configuration
 ├── README.md               # Main documentation
-├── LICENSE                 # MIT License
+├── LICENSE                 # MITNC-1.0 License
 ├── CONTRIBUTING.md         # This file
 ├── .gitignore              # Git ignore rules
 ├── .github/                # GitHub templates
@@ -245,7 +245,7 @@ packages = ["."]
 
 ## 📄 License
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+By contributing, you agree that your contributions will be licensed under the [MIT + No Claude License (MITNC-1.0)](LICENSE).
 
 ---
 
